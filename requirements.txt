@@ -1,0 +1,5 @@
+streamlit
+qiskit
+matplotlib
+pylatexenc
+pandas
