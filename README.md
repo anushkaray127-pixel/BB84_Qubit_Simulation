@@ -22,3 +22,5 @@ python -m streamlit run app.py
 - QBER = mismatches / kept bits
 - Kept fraction = kept bits / qubits sent
 - Detection = 1 − (1 − QBER)^k, for k compared bits
+## Live Demo
+https://bb84qubitsimulation-dcekcewu7ihywb44vvx65p.streamlit.app/
