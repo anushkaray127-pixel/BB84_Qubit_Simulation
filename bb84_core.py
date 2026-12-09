@@ -50,6 +50,24 @@ def run(rounds, with_eve):
                 mismatches += 1
     return kept, mismatches
 
+def exchange(rounds, with_eve):
+    """Same as run(), but returns the actual sifted keys."""
+    alice_key = []
+    bob_key = []
+    for i in range(rounds):
+        bit = random.randint(0, 1)
+        alice_h = random.randint(0, 1)
+        bob_h = random.randint(0, 1)
+
+        qc = alice(bit, alice_h)
+        if with_eve:
+            qc = eve(qc, random.randint(0, 1))
+        bob_bit = bob(qc, bob_h)
+
+        if alice_h == bob_h:          # sifting: keep matching bases only
+            alice_key.append(bit)
+            bob_key.append(bob_bit)
+    return alice_key, bob_key
 
 # ---- END OF BB84 CORE ----
 def round_circuit(bit, a_h, b_h, e_h=None):
@@ -94,6 +112,9 @@ def main():
     if cmd == "run":
         kept, mism = run(int(sys.argv[2]), sys.argv[3] == "1")
         out = {"kept": kept, "mismatches": mism}
+    elif cmd == "key":
+        a_key, b_key = exchange(int(sys.argv[2]), sys.argv[3] == "1")
+        out = {"alice": a_key, "bob": b_key}
     elif cmd == "detect":
         errors = kept_errors(int(sys.argv[2]))
         sizes = list(range(1, 21))
